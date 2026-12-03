@@ -1,0 +1,12 @@
+{
+  "name": "pulseboard",
+  "version": "1.0.0",
+  "description": "Simple real-time team chat and collaborative task board built with Node.js and WebSockets",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "keywords": ["realtime", "websocket", "chat", "tasks", "nodejs"],
+  "license": "MIT"
+}

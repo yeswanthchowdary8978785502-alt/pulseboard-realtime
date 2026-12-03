@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseBoard — Simple Real-Time Chat &amp; Tasks</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-title">PulseBoard</div>
+          <span id="connection-badge" class="status-badge offline">Connecting</span>
+        </div>
+
+        <section class="sidebar-section">
+          <h2>Rooms</h2>
+          <ul id="room-list" class="room-list"></ul>
+        </section>
+
+        <section class="sidebar-section">
+          <h2>Online (<span id="user-count">0</span>)</h2>
+          <ul id="user-list" class="user-list"></ul>
+        </section>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="panel-header">
+          <div>
+            <h1 id="active-room">#general</h1>
+            <p class="subtitle">Real-time chat &amp; live room presence</p>
+          </div>
+          <button id="change-name-btn" class="ghost-btn" type="button">Switch User</button>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <div id="typing-indicator" class="typing-indicator"></div>
+
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Write a message..."
+            maxlength="500"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="primary-btn">Send</button>
+        </form>
+      </main>
+
+      <aside class="tasks-panel">
+        <header class="panel-header">
+          <div>
+            <h2>Shared Tasks</h2>
+            <p class="subtitle">Synced live across all users</p>
+          </div>
+          <span id="task-count" class="count-pill">0</span>
+        </header>
+
+        <form id="task-form" class="task-form">
+          <input
+            id="task-input"
+            type="text"
+            placeholder="Add a shared task..."
+            maxlength="140"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="primary-btn">Add</button>
+        </form>
+
+        <ul id="task-list" class="task-list"></ul>
+      </aside>
+    </div>
+
+    <div id="join-modal" class="modal-backdrop">
+      <form id="join-form" class="modal-card">
+        <h2>Join PulseBoard</h2>
+        <p>Enter a display name and pick a room to collaborate in real time.</p>
+
+        <label for="username-input">Display name</label>
+        <input
+          id="username-input"
+          type="text"
+          placeholder="e.g. Alex"
+          maxlength="28"
+          required
+          autofocus
+        />
+
+        <label for="room-select">Room</label>
+        <select id="room-select">
+          <option value="general">#general</option>
+          <option value="engineering">#engineering</option>
+          <option value="random">#random</option>
+        </select>
+
+        <button type="submit" class="primary-btn full-width">Join Workspace</button>
+      </form>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
